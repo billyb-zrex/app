@@ -44,8 +44,9 @@ body *:not(.pi):not([class^="pi-"]):not([class*=" pi-"]):not(i):not(.fable-rt-um
   font-family: var(--zr-font-body) !important;
 }
 
-body h1:not(.fable-rt-umbrl-wrapper *),
-body h2:not(.fable-rt-umbrl-wrapper *) {
+/* Same selector weight as the body rule above, so headings win by order. */
+body h1:not(.pi):not([class^="pi-"]):not([class*=" pi-"]):not(i):not(.fable-rt-umbrl-wrapper):not(.fable-rt-umbrl-wrapper *),
+body h2:not(.pi):not([class^="pi-"]):not([class*=" pi-"]):not(i):not(.fable-rt-umbrl-wrapper):not(.fable-rt-umbrl-wrapper *) {
   font-family: var(--zr-font-display) !important;
   letter-spacing: -0.01em;
 }
