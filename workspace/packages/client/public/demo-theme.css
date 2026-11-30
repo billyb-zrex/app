@@ -1,0 +1,49 @@
+/*
+ * Z Rex demo screen theme ("Stained" design system).
+ *
+ * Loaded into every captured HTML screen while a demo plays, after the
+ * captured page's own CSS. Edit this file and push to restyle all demos;
+ * no recapture needed. Empty it to return to the captured look.
+ *
+ * Styles only. Do not hide, move or resize elements here: annotations are
+ * anchored to element positions, so layout changes can misplace them.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --zr-paper: #F7F4EE;
+  --zr-surface: #FFFFFF;
+  --zr-ink: #14122B;
+  --zr-muted: #5B5870;
+  --zr-rule: #E4DFD4;
+  --zr-rule-soft: #F0ECE3;
+  --zr-hematoxylin: #3B3486;
+  --zr-hematoxylin-tint: #ECEAF7;
+  --zr-eosin: #C2255C;
+  --zr-eosin-strong: #A61E4D;
+  --zr-eosin-tint: #FBE7EE;
+  --zr-teal: #0F8C76;
+  --zr-teal-strong: #0B6E5D;
+  --zr-teal-tint: #E1F3EF;
+  --zr-neutral-tint: #F2EFE8;
+
+  --zr-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --zr-font-body: "Instrument Sans", system-ui, sans-serif;
+  --zr-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Typography */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--zr-font-body) !important;
+}
+
+h1, h2, h3 {
+  font-family: var(--zr-font-display) !important;
+}
+
+/* App-specific color mappings go below, keyed to the captured LIMS markup. */

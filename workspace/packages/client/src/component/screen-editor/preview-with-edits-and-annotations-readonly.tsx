@@ -13,6 +13,7 @@ import { captureException, startTransaction } from '@sentry/react';
 import { DEFAULT_BLUE_BORDER_COLOR } from '@fable/common/dist/constants';
 import raiseDeferredError from '@fable/common/dist/deferred-error';
 import { sleep } from '@fable/common/dist/utils';
+import { applyScreenThemeToFrames } from './screen-theme';
 import { P_RespScreen, P_RespTour } from '../../entity-processor';
 import {
   AnnotationPerScreen,
@@ -138,6 +139,10 @@ export default class ScreenPreviewWithEditsAndAnnotationsReadonly
     const doc = el?.contentDocument;
 
     if (doc !== undefined && doc !== null) {
+      if (this.props.screen.type === ScreenType.SerDom) {
+        applyScreenThemeToFrames(doc, this.nestedFrames);
+      }
+
       if (opts.annotationFontFamily._val === null && this.props.screen.type === ScreenType.Img) {
         // apply default font for img type screen
         this.addFontLinkToAnnContainer(doc, 'IBM Plex Sans');
@@ -180,6 +185,9 @@ export default class ScreenPreviewWithEditsAndAnnotationsReadonly
 
   onBeforeFrameBodyDisplay = (params: { nestedFrames: HTMLIFrameElement[] }): void => {
     this.initAnnotationLCM(params.nestedFrames);
+    if (this.props.screen.type === ScreenType.SerDom) {
+      applyScreenThemeToFrames(this.embedFrameRef?.current?.contentDocument, params.nestedFrames);
+    }
     this.addFont();
     this.props.onBeforeFrameBodyDisplay(params);
   };
