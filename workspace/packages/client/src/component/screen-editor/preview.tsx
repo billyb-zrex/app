@@ -14,6 +14,7 @@ import { applyEditsToSerDom } from './utils/edits';
 import { getCustomTopLeftAndScale, getScaleOfElement, MAX_ZOOM_SCALE, scaleRect } from '../../utils';
 import { OnNavigationEvent } from '../../container/player';
 import { Rect } from '../base/hightligher-base';
+import { loadScreenTheme } from './screen-theme';
 
 export interface IOwnProps {
   resizeSignal: number;
@@ -261,6 +262,10 @@ export default class ScreenPreview extends React.PureComponent<IOwnProps, IOwnSt
     frame.onload = () => {
       const timer = setTimeout(async () => {
         await this.deserDomIntoFrame(frame);
+        if (this.props.screen.type === ScreenType.SerDom) {
+          // Restyle the captured screen; wait for it so annotations are placed on the final layout.
+          this.assetLoadingPromises.push(loadScreenTheme(frame.contentDocument));
+        }
         /* requestAnimationFrame */setTimeout(() => {
           const doc = frame.contentDocument;
           const frameBody = doc?.body;

@@ -1,0 +1,238 @@
+/*
+ * Z Rex demo screen theme ("Stained" design system).
+ *
+ * Loaded into every captured HTML screen while a demo plays, after the
+ * captured page's own CSS. Edit this file and push to restyle all demos;
+ * no recapture needed. Empty it to return to the captured look.
+ *
+ * The captured LIMS is PrimeNG + PrimeFlex. PrimeFlex utilities use
+ * !important, so overrides here do too.
+ *
+ * Styles only. Do not hide, move or resize elements here: annotations are
+ * anchored to element positions, so layout changes can misplace them.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --zr-paper: #F7F4EE;
+  --zr-surface: #FFFFFF;
+  --zr-ink: #14122B;
+  --zr-muted: #5B5870;
+  --zr-rule: #E4DFD4;
+  --zr-rule-soft: #F0ECE3;
+  --zr-hematoxylin: #3B3486;
+  --zr-hematoxylin-tint: #ECEAF7;
+  --zr-eosin: #C2255C;
+  --zr-eosin-strong: #A61E4D;
+  --zr-eosin-tint: #FBE7EE;
+  --zr-attention-row: #FDF6F8;
+  --zr-teal: #0F8C76;
+  --zr-teal-strong: #0B6E5D;
+  --zr-teal-tint: #E1F3EF;
+  --zr-neutral-tint: #F2EFE8;
+
+  --zr-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --zr-font-body: "Instrument Sans", system-ui, sans-serif;
+}
+
+/* ---------- Typography ---------- */
+/* Everything but icon fonts (PrimeIcons) gets the body face. */
+/* :not(.fable-rt-umbrl-wrapper *) keeps Fable's own annotation layer on Global Style. */
+body,
+body *:not(.pi):not([class^="pi-"]):not([class*=" pi-"]):not(i):not(.fable-rt-umbrl-wrapper):not(.fable-rt-umbrl-wrapper *) {
+  font-family: var(--zr-font-body) !important;
+}
+
+/* Same selector weight as the body rule above, so headings win by order. */
+body h1:not(.pi):not([class^="pi-"]):not([class*=" pi-"]):not(i):not(.fable-rt-umbrl-wrapper):not(.fable-rt-umbrl-wrapper *),
+body h2:not(.pi):not([class^="pi-"]):not([class*=" pi-"]):not(i):not(.fable-rt-umbrl-wrapper):not(.fable-rt-umbrl-wrapper *) {
+  font-family: var(--zr-font-display) !important;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Grounds and surfaces ---------- */
+.surface-ground { background-color: var(--zr-paper) !important; }
+.surface-card,
+.bg-white { background-color: var(--zr-surface) !important; }
+.surface-100,
+.bg-gray-50 { background-color: var(--zr-neutral-tint) !important; }
+.border-50,
+.border-300,
+.border-gray-300 { border-color: var(--zr-rule) !important; }
+
+/* ---------- Text ---------- */
+body,
+td, th, h1, h2, h3, strong,
+.p-column-title { color: var(--zr-ink); }
+td:not(.fable-rt-umbrl-wrapper *) { color: var(--zr-ink) !important; }
+.text-500, .text-600, .text-700,
+.text-gray-400, .text-gray-500, .text-gray-600,
+.attribute-label { color: var(--zr-muted) !important; }
+.text-pink-600 { color: var(--zr-eosin-strong) !important; }
+.text-blue-500,
+.hover\:text-blue-300:hover { color: var(--zr-hematoxylin) !important; }
+
+a:not(.p-menuitem-link):not(.p-button):not(.fable-rt-umbrl-wrapper *) { color: var(--zr-hematoxylin) !important; }
+
+/* ---------- Sidebar / navigation ---------- */
+.p-menuitem-text,
+.p-menuitem-icon { color: var(--zr-hematoxylin) !important; }
+.bg-blue-100,
+.hover\:bg-blue-100:hover,
+.hover\:bg-blue-50:hover { background-color: var(--zr-hematoxylin-tint) !important; }
+a.bg-blue-100,
+a.bg-blue-100 * { color: var(--zr-hematoxylin) !important; }
+
+.p-tabmenu .p-tabmenu-nav { border-color: var(--zr-rule) !important; }
+.p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link .p-menuitem-text { color: var(--zr-muted) !important; }
+.p-tabmenu .p-tabmenu-nav .p-tabmenuitem.p-highlight .p-menuitem-link {
+  border-color: var(--zr-hematoxylin) !important;
+}
+.p-tabmenu .p-tabmenu-nav .p-tabmenuitem.p-highlight .p-menuitem-link .p-menuitem-text {
+  color: var(--zr-hematoxylin) !important;
+}
+
+/* ---------- Buttons ---------- */
+/* Primary action (the green "Start New Case", "Sign", "New ...") -> eosin. */
+.p-button.p-button-success:not(.p-button-outlined):not(.p-button-text) {
+  background: var(--zr-eosin) !important;
+  border-color: var(--zr-eosin) !important;
+  color: #FFFFFF !important;
+}
+.p-button.p-button-success:not(.p-button-outlined):not(.p-button-text):enabled:hover {
+  background: var(--zr-eosin-strong) !important;
+  border-color: var(--zr-eosin-strong) !important;
+}
+.p-button.p-button-success.p-button-outlined {
+  border-color: var(--zr-eosin) !important;
+  color: var(--zr-eosin-strong) !important;
+}
+.p-button.p-button-success.p-button-outlined .p-button-label,
+.p-button.p-button-success.p-button-outlined .p-button-icon { color: var(--zr-eosin-strong) !important; }
+
+/* Default / blue buttons ("Save Case", "Save & Close") -> hematoxylin. */
+.p-button:not(.p-button-success):not(.p-button-secondary):not(.p-button-outlined):not(.p-button-text):not(.p-splitbutton-defaultbutton):not(.p-splitbutton-menubutton) {
+  background: var(--zr-hematoxylin) !important;
+  border-color: var(--zr-hematoxylin) !important;
+  color: #FFFFFF !important;
+}
+.p-button.p-button-outlined:not(.p-button-success):not(.p-button-secondary) {
+  border-color: var(--zr-hematoxylin) !important;
+  color: var(--zr-hematoxylin) !important;
+}
+.p-button.p-button-outlined:not(.p-button-success):not(.p-button-secondary) .p-button-label,
+.p-button.p-button-outlined:not(.p-button-success):not(.p-button-secondary) .p-button-icon,
+.p-button.p-button-text { color: var(--zr-hematoxylin) !important; }
+
+/* Slate status split buttons ("In Progress", "Finalized") -> ink. */
+.p-splitbutton .p-button:not(.p-button-outlined),
+.p-button.p-button-secondary:not(.p-button-outlined):not(.p-button-text) {
+  background: var(--zr-ink) !important;
+  border-color: var(--zr-ink) !important;
+  color: #FFFFFF !important;
+}
+/* Outlined secondary ("Add Filter", "Export", "Activity Log") -> quiet outline. */
+.p-button.p-button-secondary.p-button-outlined {
+  border-color: var(--zr-rule) !important;
+  background: var(--zr-surface) !important;
+  color: var(--zr-ink) !important;
+}
+.p-button.p-button-secondary.p-button-outlined .p-button-label,
+.p-button.p-button-secondary.p-button-outlined .p-button-icon { color: var(--zr-ink) !important; }
+
+.p-button { border-radius: 10px; }
+.p-splitbutton .p-splitbutton-defaultbutton { border-radius: 10px 0 0 10px; }
+.p-splitbutton .p-splitbutton-menubutton { border-radius: 0 10px 10px 0; }
+.p-button:focus { box-shadow: 0 0 0 2px var(--zr-surface), 0 0 0 4px var(--zr-hematoxylin) !important; }
+
+/* ---------- Inputs ---------- */
+.p-inputtext,
+.p-dropdown,
+.p-checkbox .p-checkbox-box,
+.ql-toolbar.ql-snow,
+.ql-container.ql-snow { border-color: var(--zr-rule) !important; }
+.p-inputtext,
+.p-dropdown { border-radius: 10px; }
+.p-inputtext:enabled:focus,
+.p-dropdown:not(.p-disabled).p-focus {
+  border-color: var(--zr-hematoxylin) !important;
+  box-shadow: 0 0 0 1px var(--zr-hematoxylin) !important;
+}
+.p-checkbox .p-checkbox-box.p-highlight {
+  background: var(--zr-hematoxylin) !important;
+  border-color: var(--zr-hematoxylin) !important;
+}
+
+/* ---------- Tables ---------- */
+.p-datatable .p-datatable-thead > tr > th,
+th:not(.fable-rt-umbrl-wrapper *) {
+  background-color: var(--zr-paper) !important;
+  color: var(--zr-ink) !important;
+  border-color: var(--zr-rule) !important;
+}
+.p-datatable .p-datatable-tbody > tr > td { border-color: var(--zr-rule-soft) !important; }
+tr.bg-red-100,
+tr.bg-red-100 > td { background-color: var(--zr-attention-row) !important; }
+.p-sortable-column-icon,
+.p-datatable .p-sortable-column.p-highlight .p-sortable-column-icon { color: var(--zr-muted) !important; }
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background: var(--zr-hematoxylin-tint) !important;
+  border-color: var(--zr-hematoxylin-tint) !important;
+  color: var(--zr-hematoxylin) !important;
+}
+
+/* ---------- Counts, chips and status ---------- */
+.bg-blue-300,
+.bg-blue-400,
+.bg-blue-500,
+.item-count.has-items {
+  background-color: var(--zr-hematoxylin) !important;
+  color: #FFFFFF !important;
+}
+.border-blue-600,
+.item-count.has-items { border-color: var(--zr-hematoxylin) !important; }
+.bg-gray-400,
+.bg-gray-500 {
+  background-color: var(--zr-muted) !important;
+  color: #FFFFFF !important;
+}
+
+.status-badge.status-blue {
+  background-color: var(--zr-hematoxylin-tint) !important;
+  color: var(--zr-hematoxylin) !important;
+}
+.status-badge.status-yellow {
+  background-color: var(--zr-eosin-tint) !important;
+  color: var(--zr-eosin-strong) !important;
+}
+.status-badge.status-green {
+  background-color: var(--zr-teal-tint) !important;
+  color: var(--zr-teal-strong) !important;
+}
+.testing-badge {
+  background-color: var(--zr-teal-tint) !important;
+  border-color: var(--zr-teal-strong) !important;
+  color: var(--zr-teal-strong) !important;
+}
+
+.border-cyan-500 { border-color: var(--zr-teal) !important; }
+.text-cyan-600,
+.border-cyan-500 h2 { color: var(--zr-teal-strong) !important; }
+
+.p-progressbar .p-progressbar-value { background: var(--zr-hematoxylin) !important; }
+
+/* ---------- Toasts ---------- */
+.p-toast .p-toast-message.p-toast-message-success {
+  background: var(--zr-teal-tint) !important;
+  border-color: var(--zr-teal) !important;
+}
+.p-toast .p-toast-message.p-toast-message-success,
+.p-toast .p-toast-message.p-toast-message-success * { color: var(--zr-teal-strong) !important; }
+.p-toast .p-toast-message.p-toast-message-error {
+  background: var(--zr-eosin-tint) !important;
+  border-color: var(--zr-eosin-strong) !important;
+}
+.p-toast .p-toast-message.p-toast-message-error,
+.p-toast .p-toast-message.p-toast-message-error * { color: var(--zr-eosin-strong) !important; }
