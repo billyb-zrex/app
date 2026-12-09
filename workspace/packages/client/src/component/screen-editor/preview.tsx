@@ -35,6 +35,7 @@ export interface IOwnProps {
   onIframeClick?: ()=>void;
   enableZoomPan: boolean;
   showShadowAroundFrame?: boolean;
+  screenCssUrl?: string | null;
 }
 
 export interface DeSerProps {
@@ -42,6 +43,8 @@ export interface DeSerProps {
   shadowRoot?: ShadowRoot;
   shadowParent: ShadowRoot | null;
 }
+
+const SCREEN_CSS_LINK_ID = 'f-fable-screen-css-override';
 
 const IFRAME_DEFAULT_DOC = '<!DOCTYPE html><html><head></head><body></body></html>';
 
@@ -154,6 +157,9 @@ export default class ScreenPreview extends React.PureComponent<IOwnProps, IOwnSt
         while (this.frameLoadingPromises.length) {
           await this.frameLoadingPromises.shift();
         }
+        if (this.props.screen.type === ScreenType.SerDom) {
+          this.addScreenStylesheet(doc, this.props.screenCssUrl);
+        }
         frame.contentDocument.body.setAttribute('dxdy', '0,0');
       } else {
         throw new Error("Can't find body of embed iframe");
@@ -161,6 +167,24 @@ export default class ScreenPreview extends React.PureComponent<IOwnProps, IOwnSt
     } else {
       throw new Error("Can't find document of embed iframe");
     }
+  };
+
+  // Adds the demo's optional override stylesheet (tour opts.screenCssUrl) to the captured page. It goes
+  // last in <head> so it wins over the page's own styles. The frame waits for it to load (or fail)
+  // before it is shown, so viewers never see the old styles flash.
+  addScreenStylesheet = (doc: Document, url: string | null | undefined): void => {
+    if (!url || !/^https:\/\//i.test(url)) return;
+    const head = doc.head || doc.getElementsByTagName('head')[0];
+    if (!head || doc.getElementById(SCREEN_CSS_LINK_ID)) return;
+    const link = doc.createElement('link');
+    link.id = SCREEN_CSS_LINK_ID;
+    link.rel = 'stylesheet';
+    link.href = url;
+    this.assetLoadingPromises.push(new Promise((resolve) => {
+      link.onload = resolve;
+      link.onerror = resolve;
+    }));
+    head.appendChild(link);
   };
 
   componentDidUpdate(prevProps: Readonly<IOwnProps>, prevState: Readonly<{}>, snapshot?: any): void {

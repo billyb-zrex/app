@@ -45,3 +45,16 @@ recording from the browser will work. Set `REACT_APP_EXTENSION_ID` to that
 extension's ID when it is available.
 
 The `build-prod` script builds `@fable/common` before the client. Optional product analytics stay disabled when their keys are empty. Public Spaces uploads send `x-amz-acl` only when requested by the signed upload URL; private upload URLs do not request it.
+
+## Optional brand stylesheet for captured pages
+
+A demo can restyle its captured app pages without re-recording them. Set `opts.screenCssUrl` in the
+demo's tour data file to an https stylesheet URL and republish the demo. The player then adds that
+stylesheet last in `<head>` of every captured page of that demo, in the editor and the published
+player alike. Demos without `screenCssUrl` are unchanged, and that includes every new demo.
+
+- Z Rex brand override: `https://demo.zrexsolutions.com/brand/zrex-stained-v1.css`. It is built from
+  `packages/client/brand/zrex-stained-v1.scss` with `npx sass --no-source-map --style=expanded`.
+- To turn it off for a demo, remove `screenCssUrl` (or set it to null) and republish.
+- To change the look later, add a new versioned file (v2) and point demos at it. Don't edit v1 in
+  place, so demos already on v1 don't change without a republish.
