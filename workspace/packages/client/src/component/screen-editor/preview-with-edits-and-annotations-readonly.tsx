@@ -852,6 +852,7 @@ export default class ScreenPreviewWithEditsAndAnnotationsReadonly
       onIframeClick={this.props.onIframeClick}
       enableZoomPan={this.props.isFromScreenEditor}
       showShadowAroundFrame={this.props.showShadowAroundFrame}
+      screenCssUrl={this.props.tourDataOpts.screenCssUrl}
     />;
   }
 }

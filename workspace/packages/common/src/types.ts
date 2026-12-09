@@ -141,6 +141,10 @@ export interface ITourDataOpts extends IChronoUpdatable {
   annotationPadding: Property<string>;
   showStepNum: Property<boolean>;
   reduceMotionForMobile: boolean;
+  // Optional, per demo. When set to an https URL, the player adds this stylesheet to every captured
+  // page of the demo (after the page's own styles). Used to restyle old captures to the current
+  // brand without re-recording them. Unset for new demos, so nothing changes unless it is turned on.
+  screenCssUrl?: string | null;
 }
 
 export type TourDataOpts_WithProperty = Pick<
